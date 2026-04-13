@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Lab</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, serif;
+        }
+        h1 {
+            color: #0B3954;
+        }
+        .green {
+            color: green;
+            font-weight: bold;
+        }
+        .boring {
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h1 id="main-header">Moja aplikacja</h1>
+        <p>To będzie gra. A oto co muszę zrobić:</p>
+        <ol>
+            <li class="boring">Nauczyć się HTML</li>
+            <li class="boring">Nauczyć się CSS</li>
+            <li>Nauczyć się JS</li>
+            <li id="super-important">Zaimplementować</li>
+        </ol>
+
+        <hr>
+        <input type="text" id="myTextField" placeholder="Wpisz coś...">
+        <input type="checkbox" id="myCheckbox"> Zaznacz, aby wyświetlić alert
+        <br><br>
+        <button type="button" onclick="readValues()">Odczytaj wartości</button>
+        <button type="button" onclick="removeBoringStuff()">Usuń nudne rzeczy</button>
+    </div>
+
+    <script>
+        // Powitanie przy starcie [cite: 31]
+        alert('Witamy witamy');
+
+        // Funkcja usuwająca "nudne" elementy [cite: 100]
+        function removeBoringStuff() {
+            const nudy = document.querySelectorAll("#app .boring");
+            nudy.forEach(element => {
+                element.remove(); // [cite: 72]
+            });
+        }
+
+        // Funkcja odczytująca wartości z pól [cite: 105, 109]
+        function readValues() {
+            const textValue = document.getElementById('myTextField').value;
+            const isChecked = document.getElementById('myCheckbox').checked;
+
+            if (isChecked) {
+                alert("Wartość pola: " + textValue);
+            }
+        }
+
+        // Dynamiczne tworzenie elementu [cite: 63, 66]
+        let div = document.createElement('div');
+        div.classList.add('green');
+        div.innerText = 'Zielony tekst dodany dynamicznie przez JS';
+        document.getElementById('app').append(div);
+    </script>
+</body>
+</html>
